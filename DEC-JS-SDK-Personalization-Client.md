@@ -3,79 +3,58 @@ The Digital Experience Cloud JavaScript SDK provides a functionality for persona
 It exposes the following methods:
 * **personalizationClient.isInPersonas**(scoringIds, doneCallback, failCallback, subjectKey)
 * **personalizationClient.isInCampaigns**(campaignIds, doneCallback, failCallback) 
-* **v2.personalizationClient.isInLeads**(scoringIds, doneCallback, failCallback, subjectKey) - personalizationClient.isInLeads is depricated!
+* **v2.personalizationClient.isInLeads**(scoringIds, doneCallback, failCallback, subjectKey) - **personalizationClient.isInLeads** is depricated!
 
 
 #### Client instance
-```
-var clientOptions = {
-	apiKey: 'data_center_api_key_guid',
-	authToken: 'appauth data_center_application_key_guid',
-	source: 'data_source_name',
-	autoTracking: false,
-	subjectKey: 'subject_key''
+```js
+var decClient = new sfDataIntell.Client({
+    apiKey: '<please paste the apiKey of you datacenter here>',
+    authToken: 'appauth <please paste the access token of your datacenter here>',
+    subjectKey: '164f2d19-4724-4de4-ac2c-50b06f9a6ab7', // This can be left null or empty to auto generate id
+    source: 'QuantumDecDemo',
+    trackPageVisits: true,
+    instrument: true
+});
+// Pass more information about the subject
+var subjectMetadata = {
+    'FirstName': 'John',
+    'LastName': 'Doe',
+    'Email': 'john.doe@progress.com'
 };
-var decClient = new sfDataIntell.Client(clientOptions);
+decClient.subjectMetadataClient.writeSubjectMetadata(subjectMetadata);
 ```
 #### Example by Persona
-```
-<script>
-	$(function() {
-		var decClient = new sfDataIntell.Client({
-			apiKey: '4d96b1a8-ddaf-f9d9-a597-e7fa8c64b4bf',
-			authToken: 'appauth 4CBD4B71-7AD7-8499-5567-31659C8E8F22',
-			source: 'data_source_name',
-			autoTracking: false
-		});
-	
-		decClient.personalizationClient.isInPersonas(
-			'1,3,5', 
-			function (data, textStatus, jqXHR ) { ... }, 
-			function (jqXHR, textStatus, errorThrown) { ...}
-		});
-	});
-</script>
+```js
+// decClient must be initialized beforehand
+decClient.personalizationClient.isInPersonas(
+    '1,3,5', // Personas' ids to check for
+    function (data, textStatus, jqXHR ) { ... }, // done callback
+    function (jqXHR, textStatus, errorThrown) { ...}, // fail callback
+    '164f2d19-4724-4de4-ac2c-50b06f9a6ab7' // (optional) subject Id
+    });
+});
 ```	
-
 
 #### Example by Campaign
-```
-<script>
-	$(function() {
-		var decClient = new sfDataIntell.Client({
-			apiKey: '4d96b1a8-ddaf-f9d9-a597-e7fa8c64b4bf',
-			authToken: 'appauth 4CBD4B71-7AD7-8499-5567-31659C8E8F22',
-			source: 'data_source_name',
-			autoTracking: false
-		});
-	
-		decClient.personalizationClient.isInCampaigns(
-			'7,11', 
-			function (data, textStatus, jqXHR ) { ... }, 
-			function (jqXHR, textStatus, errorThrown) { ...}
-		});
-	});
-</script>
+```js
+// decClient must be initialized beforehand
+decClient.personalizationClient.isInCampaigns(
+    '7,11', // Campaign's ids to check for
+    function (data, textStatus, jqXHR ) { ... }, // done callback
+    function (jqXHR, textStatus, errorThrown) { ...} // fail callback
+    });
+});
 ```	
 
 
-#### Example by Lead Scoring
-```
-<script>
-	$(function() {
-		var decClient = new sfDataIntell.Client({
-			apiKey: '4d96b1a8-ddaf-f9d9-a597-e7fa8c64b4bf',
-			authToken: 'appauth 4CBD4B71-7AD7-8499-5567-31659C8E8F22',
-			source: 'data_source_name',
-			autoTracking: false
-		});
-	
-		decClient.personalizationClient.isInLeads(
-			'13,17,19', 
-			'{"data_source_name":["subject_name_1", "subject_name_2"]}', 
-			function (data, textStatus, jqXHR ) { ... }, 
-			function (jqXHR, textStatus, errorThrown) { ...}
-		});
-	});
-</script>
+#### Example by Lead Scoring V2
+```js
+decClient.v2.personalizationClient.isInLeads(
+    '13,17,19',  // Lead scoring's ids to check for
+    function (data, textStatus, jqXHR ) { ... }, // done callback
+    function (jqXHR, textStatus, errorThrown) { ...}, // fail callback
+    '164f2d19-4724-4de4-ac2c-50b06f9a6ab7' // (optional) subject Id
+    });
+});
 ```	
