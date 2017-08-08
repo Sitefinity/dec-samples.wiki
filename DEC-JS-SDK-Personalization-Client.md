@@ -3,7 +3,7 @@ The Digital Experience Cloud JavaScript SDK provides a functionality for persona
 It exposes the following methods:
 * **personalizationClient.isInPersonas**(scoringIds, doneCallback, failCallback, subjectKey)
 * **personalizationClient.isInCampaigns**(campaignIds, doneCallback, failCallback) 
-* **v2.personalizationClient.isInLeads**(scoringIds, doneCallback, failCallback, subjectKey) - **personalizationClient.isInLeads** is depricated!
+* **v2.personalizationClient.isInLeads**(scoringIds, doneCallback, failCallback, subjectKey) - **personalizationClient.isInLeads** is deprecated!
 
 
 #### Client instance
