@@ -1,1 +1,1 @@
-Welcome to the Sitefinity Insight Samples repository wiki!
+Welcome to the Sitefinity DEC Samples repository wiki!
